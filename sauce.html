@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="style.css"></head>
+<body>
+    <nav class="navbar">
+    <div class="logo-area"><img src="logo.png"></div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+            <a href="#" class="active">Ingredients ▾</a>
+            <div class="dropdown-content">
+                <a href="chicken.html">Chicken</a>
+                <a href="sauce.html">Sauce</a>
+            </div>
+        </li>
+        <li><a href="steps.html">Steps</a></li>
+        <li class="dropdown">
+            <a href="#">Video ▾</a>
+            <div class="dropdown-content">
+                <a href="video.html">Creators</a>
+                <a href="video2.html">My Video</a>
+            </div>
+        </li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About us</a></li>
+    </ul>
+</nav>
+    <div class="overlay">
+        <h1 class="page-title">SAUCE INGREDIENTS</h1>
+        <div class="ingredients-row-slider" id="sauceSlider">
+            <div class="slider-page">
+                <div class="card"><div class="card-img-container"><img src="soysauce.png"></div><p>Soy sauce</p></div>
+                <div class="card"><div class="card-img-container"><img src="butter.png"></div><p>Butter</p></div>
+                <div class="card"><div class="card-img-container"><img src="hollandonion.png"></div><p>Holland Onion</p></div>
+                <div class="card"><div class="card-img-container"><img src="flour.png"></div><p>Flour</p></div>
+            </div>
+            <div class="slider-page">
+                <div class="card"><div class="card-img-container"><img src="oystersause.png"></div><p>Oyster Sauce</p></div>
+                <div class="card"><div class="card-img-container"><img src="water.png"></div><p>Water</p></div>
+                <div class="card"><div class="card-img-container"><img src="salt.png"></div><p>Salt</p></div>
+                <div class="card"><div class="card-img-container"><img src="blackpepper.png"></div><p>Black Pepper</p></div>
+            </div>
+        </div>
+        <div class="dots">
+            <div id="dot1" class="dot active" onclick="scrollToPage(0)"></div>
+            <div id="dot2" class="dot" onclick="scrollToPage(1)"></div>
+        </div>
+    </div>
+    <script>
+        const s = document.getElementById('sauceSlider');
+        function scrollToPage(i) { s.scrollTo({ left: s.offsetWidth * i, behavior: 'smooth' }); }
+        s.addEventListener('scroll', () => {
+            const i = s.scrollLeft < s.offsetWidth / 2 ? 'dot1' : 'dot2';
+            document.getElementById('dot1').classList.toggle('active', i === 'dot1');
+            document.getElementById('dot2').classList.toggle('active', i === 'dot2');
+        });
+    </script>
+</body>
+</html>
